@@ -1,0 +1,200 @@
+.projects-section {
+  padding: 100px 0;
+  border-top: 1px solid rgba(245,166,35,0.1);
+}
+
+.projects-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 2px;
+  background: rgba(245,166,35,0.08);
+  min-height: 480px;
+}
+
+/* Sidebar */
+.proj-sidebar {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-primary);
+}
+
+.proj-tab {
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(245,166,35,0.08);
+  padding: 20px 20px;
+  cursor: crosshair;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: background 0.2s ease;
+  position: relative;
+}
+
+.proj-tab::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: var(--accent-amber);
+  transform: scaleY(0);
+  transition: transform 0.2s ease;
+}
+
+.proj-tab:hover { background: rgba(245,166,35,0.04); }
+.proj-tab.active { background: rgba(245,166,35,0.06); }
+.proj-tab.active::before { transform: scaleY(1); }
+
+.proj-tab-name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.05em;
+}
+
+.proj-tab-status {
+  letter-spacing: 0.1em;
+}
+.proj-tab-status.green { color: var(--accent-green); }
+.proj-tab-status.amber { color: var(--accent-amber); }
+
+/* Detail panel */
+.proj-detail {
+  background: var(--bg-primary);
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 0.4s ease forwards;
+}
+
+.proj-detail::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--accent-amber);
+  box-shadow: var(--glow-amber);
+}
+
+.proj-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.proj-name {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  margin: 6px 0 8px;
+}
+
+.proj-subtitle {
+  letter-spacing: 0.1em;
+}
+
+.proj-threat-badge {
+  border: 1px solid;
+  padding: 12px 20px;
+  text-align: center;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 140px;
+}
+
+.threat-value {
+  font-size: 15px;
+  letter-spacing: 0.15em;
+  font-weight: bold;
+}
+
+.proj-description {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+  max-width: 600px;
+}
+
+.proj-intel {
+  margin-bottom: 28px;
+  padding: 20px;
+  border: 1px solid rgba(245,166,35,0.1);
+  background: rgba(245,166,35,0.02);
+}
+
+.intel-item {
+  display: flex;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  align-items: flex-start;
+}
+
+.intel-item:last-child { margin-bottom: 0; }
+.intel-item span:first-child { flex-shrink: 0; margin-top: 3px; }
+
+.proj-stack { margin-bottom: 8px; }
+
+.stack-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stack-tag {
+  padding: 5px 12px;
+  border: 1px solid rgba(245,166,35,0.25);
+  color: var(--accent-amber);
+  background: rgba(245,166,35,0.06);
+  letter-spacing: 0.08em;
+  transition: all 0.2s ease;
+}
+
+.stack-tag:hover {
+  background: rgba(245,166,35,0.15);
+  box-shadow: 0 0 8px rgba(245,166,35,0.3);
+}
+
+.detail-corner {
+  position: absolute;
+  width: 20px; height: 20px;
+  border-color: rgba(245,166,35,0.3);
+  border-style: solid;
+}
+.detail-corner.tl { top: 12px; left: 12px; border-width: 2px 0 0 2px; }
+.detail-corner.br { bottom: 12px; right: 12px; border-width: 0 2px 2px 0; }
+
+@media (max-width: 768px) {
+  .projects-layout {
+    grid-template-columns: 1fr;
+  }
+  .proj-sidebar {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  .proj-tab {
+    min-width: 160px;
+    border-bottom: none;
+    border-right: 1px solid rgba(245,166,35,0.08);
+  }
+  .proj-tab::before {
+    top: auto; bottom: 0; left: 0; right: 0;
+    width: 100%; height: 2px;
+    transform: scaleX(0);
+  }
+  .proj-tab.active::before { transform: scaleX(1); }
+  .proj-detail { padding: 24px; }
+}

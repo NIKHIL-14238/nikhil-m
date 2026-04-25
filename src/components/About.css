@@ -1,0 +1,126 @@
+.about-section {
+  padding: 100px 0;
+  border-top: 1px solid rgba(245,166,35,0.1);
+}
+
+.intel-brief-header {
+  margin-bottom: 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.intel-brief-header .section-title {
+  font-size: clamp(28px, 5vw, 52px);
+}
+
+.op-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-bottom: 80px;
+  background: rgba(245,166,35,0.1);
+}
+
+.op-card {
+  background: var(--bg-primary);
+  padding: 32px 28px;
+  position: relative;
+  transition: background 0.3s ease;
+  overflow: hidden;
+}
+
+.op-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--accent-amber);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.op-card:hover { background: rgba(245,166,35,0.04); }
+.op-card:hover::after { transform: scaleX(1); }
+
+.op-code {
+  letter-spacing: 0.2em;
+  margin-bottom: 12px;
+}
+
+.op-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.op-desc {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.op-corner {
+  position: absolute;
+  width: 12px; height: 12px;
+  border-color: rgba(245,166,35,0.4);
+  border-style: solid;
+}
+.op-corner.tl { top: 8px; left: 8px; border-width: 1px 0 0 1px; }
+.op-corner.br { bottom: 8px; right: 8px; border-width: 0 1px 1px 0; }
+
+/* Bio grid */
+.about-bio-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.bio-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.bio-lines p {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+.bio-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: rgba(245,166,35,0.1);
+}
+
+.bio-stat-box {
+  background: var(--bg-primary);
+  padding: 32px 24px;
+  text-align: center;
+  transition: background 0.2s ease;
+}
+
+.bio-stat-box:hover { background: rgba(245,166,35,0.04); }
+
+.bio-stat-n {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 8px;
+  text-shadow: var(--glow-amber);
+}
+
+@media (max-width: 900px) {
+  .op-cards { grid-template-columns: 1fr; }
+  .about-bio-grid { grid-template-columns: 1fr; gap: 40px; }
+}
